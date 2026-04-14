@@ -1,0 +1,65 @@
+﻿<Window x:Class="ImageEditor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактор изображений" Height="650" Width="900"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="280"/>
+        </Grid.ColumnDefinitions>
+
+        
+        <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Margin="5">
+            <Image x:Name="MainImage" Stretch="Uniform" Margin="5"/>
+        </Border>
+
+        
+        <StackPanel Grid.Column="1" Margin="10">
+            <TextBlock Text="Редактор изображений" FontSize="18" FontWeight="Bold" Margin="0,0,0,10" TextAlignment="Center"/>
+
+            
+            <GroupBox Header="Файл" Margin="0,0,0,10">
+                <StackPanel>
+                    <Button x:Name="LoadButton" Content="Загрузить изображение" Height="30" Margin="0,5" Click="LoadButton_Click"/>
+                    <Button x:Name="SaveButton" Content="Сохранить изображение" Height="30" Margin="0,5" Click="SaveButton_Click"/>
+                    <Button x:Name="UndoButton" Content="↩ Отменить (Назад)" Height="30" Margin="0,5" Click="UndoButton_Click"/>
+                </StackPanel>
+            </GroupBox>
+
+            
+            <GroupBox Header="Фильтры" Margin="0,0,0,10">
+                <StackPanel>
+                    <Button x:Name="InvertButton" Content="Инверсия цветов" Height="30" Margin="0,5" Click="InvertButton_Click"/>
+                    <Button x:Name="GrayAvgButton" Content="Ч/Б (усреднение)" Height="30" Margin="0,5" Click="GrayAvgButton_Click"/>
+                    <Button x:Name="GrayLumaButton" Content="Ч/Б (Luma Rec.601)" Height="30" Margin="0,5" Click="GrayLumaButton_Click"/>
+                </StackPanel>
+            </GroupBox>
+
+            
+            <GroupBox Header="Яркость и Контраст" Margin="0,0,0,10">
+                <StackPanel>
+                    <TextBlock Text="Яркость" Margin="0,5,0,0"/>
+                    <Slider x:Name="BrightnessSlider" Minimum="-100" Maximum="100" Value="0" TickFrequency="10" IsSnapToTickEnabled="True"/>
+                    <TextBlock Text="Контраст" Margin="0,5,0,0"/>
+                    <Slider x:Name="ContrastSlider" Minimum="0" Maximum="3" Value="1" TickFrequency="0.1" IsSnapToTickEnabled="True"/>
+                    <Button x:Name="ApplyBrightnessContrastButton" Content="Применить" Height="30" Margin="0,10,0,5" Click="ApplyBrightnessContrastButton_Click"/>
+                </StackPanel>
+            </GroupBox>
+
+            
+            <GroupBox Header="Цветовые каналы" Margin="0,0,0,10">
+                <StackPanel>
+                    <TextBlock Text="Красный" Margin="0,5,0,0"/>
+                    <Slider x:Name="RedSlider" Minimum="-255" Maximum="255" Value="0"/>
+                    <TextBlock Text="Зелёный" Margin="0,5,0,0"/>
+                    <Slider x:Name="GreenSlider" Minimum="-255" Maximum="255" Value="0"/>
+                    <TextBlock Text="Синий" Margin="0,5,0,0"/>
+                    <Slider x:Name="BlueSlider" Minimum="-255" Maximum="255" Value="0"/>
+                    <Button x:Name="ApplyChannelsButton" Content="Применить" Height="30" Margin="0,10,0,5" Click="ApplyChannelsButton_Click"/>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+    </Grid>
+</Window>
